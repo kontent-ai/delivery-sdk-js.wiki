@@ -1,1 +1,1 @@
-# JavasSript SDK documentation
+# JavaScript SDK documentation
