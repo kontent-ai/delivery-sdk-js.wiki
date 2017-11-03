@@ -1,6 +1,6 @@
 # JavaScript 
 
-If you want to use SDK in plain JavaScript projects and websites, visit [TypeScript SDK documentation](https://github.com/Enngage/KenticoCloudDeliveryTypeScriptSDK/wiki/JavaScript-SDK)
+If you want to use SDK in plain JavaScript projects and websites, visit [JavaScript SDK documentation](https://github.com/Enngage/KenticoCloudDeliveryTypeScriptSDK/wiki/JavaScript-SDK)
 
 # TypeScript
 
