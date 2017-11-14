@@ -201,7 +201,7 @@ deliveryClient.item<Movie>('warrior')
 
 ### Property binding in models
 
-Kentico Cloud returns all element names in **lowercase**. Because Javascript properties are case sensitive, the binding will fail if your property is called, for example, *firstName*. You can either use **codename() decorator** that comes with the SDK, **lowercase only properties** or use a custom resolver to bind fields to their proper names:
+Kentico Cloud returns all element names in **lowercase**. Because Javascript properties are case sensitive, the binding will fail if your property is called, for example, *firstName*. You can either use **codename() decorator** that comes with the SDK, or you can use custom resolver:
 
 ```typescript
 import { ContentItem, Fields, FieldsDecorator  } from 'kentico-cloud-delivery-typescript-sdk';
