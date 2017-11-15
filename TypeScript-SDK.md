@@ -473,9 +473,9 @@ deliveryClient.items<IContentItem>()
   .get()
   .subscribe(response => {
     console.log(response.debug.rawResponse); // AjaxResponse or IncomingMessage
-    console.log(response.debug.status); // e.g. '200'
-    console.log(response.debug.responseType); // e.g. 'json'
-    console.log(response.debug.request.url); // url of the request
+    console.log(response.debug.rawResponse.status); // e.g. '200'
+    console.log(response.debug.rawResponse.responseType); // e.g. 'json'
+    console.log(response.debug.rawResponse.request.url); // url of the request
     // and many others..
   });
 ```
