@@ -192,7 +192,7 @@ deliveryClient.item<Movie>('warrior')
   .get()
   .subscribe(response => console.log(response));
 
-// gets items in 'en' language because language parametere has priority over default one
+// gets items in 'en' language because language parameter has priority over default one
 deliveryClient.item<Movie>('warrior')
   .languageParameter(`en`)
   .get()
@@ -204,11 +204,11 @@ deliveryClient.item<Movie>('warrior')
 Kentico Cloud returns all element names in **lowercase**. Because Javascript properties are case sensitive, the binding will fail if your property is called, for example, *firstName*. You can either use **codename() decorator** that comes with the SDK, or you can use custom resolver:
 
 ```typescript
-import { ContentItem, Fields, FieldsDecorator  } from 'kentico-cloud-delivery-typescript-sdk';
+import { ContentItem, Fields, FieldDecorators  } from 'kentico-cloud-delivery-typescript-sdk';
 
 export class Actor extends ContentItem {
 
-  @FieldsDecorator.codename('firstname')
+  @FieldDecorators.codename('firstname')
   public firstName: Fields.TextField;
   public lastName: Fields.TextField;
   public bio: Fields.RichTextField;
