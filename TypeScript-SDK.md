@@ -472,10 +472,7 @@ Every response from this SDK contains `debug` property which can be used to view
 deliveryClient.items<IContentItem>()
   .get()
   .subscribe(response => {
-    console.log(response.debug.rawResponse); // AjaxResponse or IncomingMessage
-    console.log(response.debug.rawResponse.status); // e.g. '200'
-    console.log(response.debug.rawResponse.responseType); // e.g. 'json'
-    console.log(response.debug.rawResponse.request.url); // url of the request
+    console.log(response.debug); // AjaxResponse or IncomingMessage
     // and many others..
   });
 ```
