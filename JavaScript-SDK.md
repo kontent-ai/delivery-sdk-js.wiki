@@ -187,7 +187,7 @@ deliveryClient.item('warrior')
 
 // gets items in 'en' language because language parametere has priority over default one
 deliveryClient.item('warrior')
-  .languageParameter(`en`)
+  .languageParameter('en')
   .get()
   .subscribe(response => console.log(response));
 ```
@@ -441,11 +441,7 @@ Every response from this SDK contains `debug` property which can be used to view
 deliveryClient.items<IContentItem>()
   .get()
   .subscribe(response => {
-    console.log(response.debug.rawResponse); // AjaxResponse or IncomingMessage
-    console.log(response.debug.rawResponse.status); // e.g. '200'
-    console.log(response.debug.rawResponse.responseType); // e.g. 'json'
-    console.log(response.debug.rawResponse.request.url); // url of the request
-    // and many others..
+    console.log(response.debug); // AjaxResponse or IncomingMessage
   });
 ```
 
