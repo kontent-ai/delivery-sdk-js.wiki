@@ -22,7 +22,9 @@ npm i kentico-cloud-delivery-typescript-sdk --save
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
 
 /**
-Each content type needs to have model class
+* This is optional, but it is considered a best practice to define your models
+* so you can leverage intellisense and so that you can extend your models with 
+* additional methods.
 */
 class Movie extends KenticoCloud.ContentItem {
     constructor() {
@@ -31,7 +33,8 @@ class Movie extends KenticoCloud.ContentItem {
 }
 
 /**
-* Type resolvers make sure instance of proper class is created for your content types
+* Type resolvers make sure instance of proper class is created for your content types.
+* If you don't use any custom classes, return an empty array
 */
 var typeResolvers = [
     new KenticoCloud.TypeResolver('movie', () => new Movie()),
@@ -48,7 +51,10 @@ var config = new KenticoCloud.DeliveryClientConfig(projectId, typeResolvers);
 var deliveryClient = new KenticoCloud.DeliveryClient(config);
 
 /**
- * Fetch all items of 'movie' type and given parameters from Kentico Cloud
+ * Fetch all items of 'movie' type and given parameters from Kentico Cloud.
+ * Important note: SDK will convert items to your type if you registered it. For example,
+ * in this case the objects will be of 'Movie' type we defined above. 
+ * If you don't use custom models, 'ContentItem' object instances will be returned.
  */
 deliveryClient.items()
     .type('movie')
