@@ -91,12 +91,17 @@ deliveryClient.item<Movie>('warrior')
 
 ### Getting data (Promise)
 
-Get methods return rxjs [Observable](http://reactivex.io/rxjs/manual/overview.html#introduction) which is more powerful than a Promise (they are easily cancellable, repeatable...), but you might want to use `Promises` instead depending on your scenario & application. Luckily, converting an `Observable` to a `Promise` is very easy with [toPromise()](http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html#instance-method-toPromise) method.
+Get methods return rxjs [Observable](http://reactivex.io/rxjs/manual/overview.html#introduction) which is more powerful than a Promise (they are easily cancellable, repeatable...), but you might want to use `Promises` instead depending on your scenario & application. Luckily, converting an `Observable` to a `Promise` is very easy with [toPromise()](http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html#instance-method-toPromise) method. Or you can use the built-in `getPromise` method that we introduced as a shortcut.
 
 ```typescript
 deliveryClient.item<Movie>('warrior')
   .get()
   .toPromise()
+    .then(response => console.log(response))
+    .catch(err => console.log('error:' + err));
+
+deliveryClient.item<Movie>('warrior')
+  .getPromise()
     .then(response => console.log(response))
     .catch(err => console.log('error:' + err));
 ```
