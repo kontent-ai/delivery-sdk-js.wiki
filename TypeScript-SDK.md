@@ -196,7 +196,7 @@ deliveryClient.items<Movie>()
 
 ### Getting localized items
 
-You can specify the [language of items](https://developer.kenticocloud.com/v1/docs/localization) with `languageParameter` of particular query. You can also specify default language that will be used if `languageParameter` is not used during the initialization of `DeliveryClientConfig`. 
+You can specify the [language of items](https://developer.kenticocloud.com/v1/docs/localization) with `languageParameter` of a particular query. You can also specify default language that will be used if `languageParameter` is not used during the initialization of `DeliveryClientConfig`. 
 
 ```typescript
 import { DeliveryClient, DeliveryClientConfig } from 'kentico-cloud-delivery-typescript-sdk';
@@ -223,7 +223,7 @@ deliveryClient.item<Movie>('warrior')
 
 ### Property binding in models
 
-Kentico Cloud returns all element names in **lowercase**. Because Javascript properties are case sensitive, the binding will fail if your property is called, for example, *firstName*. You can either use **codename() decorator** that comes with the SDK, or you can use custom resolver:
+Kentico Cloud returns all element names in **lowercase**. Because Javascript properties are case sensitive, the binding will fail if your property is called, for example, *firstName*. You can either use **codename() decorator** that comes with the SDK, or use the custom resolver:
 
 ```typescript
 import { ContentItem, Fields, FieldDecorators  } from 'kentico-cloud-delivery-typescript-sdk';
@@ -286,7 +286,7 @@ deliveryClient.items<Movie>()
 
 #### Resolving URL slugs (links) globally
 
-Url slugs (links) can be resolved in `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or you can use the `queryConfig` method of a particular api call. The query resolver has priority over the globally defined one. 
+Url slugs (links) can be resolved in `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or by using the `queryConfig` method of a particular api call. The query resolver has priority over the globally defined one. 
 
 To access the URL, call `getUrl` method.
 
