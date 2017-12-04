@@ -214,7 +214,7 @@ deliveryClient.item<Movie>('warrior')
   .get()
   .subscribe(response => console.log(response));
 
-// gets items in 'en' language because language parameter has priority over default one
+// gets items in 'en' language because language parameter has priority over the default one
 deliveryClient.item<Movie>('warrior')
   .languageParameter(`en`)
   .get()
@@ -286,7 +286,7 @@ deliveryClient.items<Movie>()
 
 #### Resolving URL slugs (links) globally
 
-Url slugs (links) can be resolved in `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or by using the `queryConfig` method of a particular api call. The query resolver has priority over the globally defined one. 
+The URL slugs (links) can be resolved in `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or by using the `queryConfig` method of a particular api call. The query resolver has priority over the globally defined one. 
 
 To access the URL, call `getUrl` method.
 
@@ -431,7 +431,7 @@ deliveryClient.types()
 
 ## Working with taxonomies
 
-To retrieve information about taxonomies, you can use the `taxonomy` and `taxonomies` methods.
+To retrieve information about your taxonomies, you can use the `taxonomy` and `taxonomies` methods.
 
 ```typescript
 deliveryClient  
