@@ -365,9 +365,9 @@ deliveryClient.item('pain_and_gain')
   .subscribe(response => {
     console.log(response.item.plot.getHtml());
     // Example output:
-    // {html from your the plot before modular item}
+    // {html from your rich text field before the modular content}
     // <h3>Dwayne Johsnon</h3>
-    // {html from your the plot after the modular item}
+    // {html from your rich text field after the modular content}
   });
 ```
 
