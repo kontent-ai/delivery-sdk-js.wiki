@@ -270,7 +270,7 @@ The URL slugs (links) can be resolved in the `URLSlugField` or `RichTextField` f
 
 To access the URL, call `getUrl` method.
 
-Note that when resolving links in RichTextField, you resolve all of them with a single link resolver. For this reason it is recommended that you specify the `type` of the content type you want to resolve.
+Note that when resolving links in RichTextField, you resolve all of them with a single link resolver. For this reason, it is recommended that you specify the `type` of the content type you want to resolve.
 
 ```javascript
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
