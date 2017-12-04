@@ -76,7 +76,7 @@ deliveryClient.items<ContentItem>()
 
 ### Getting data (Observable)
 
-To get multiple content items, use the `items` method. You can specify content type with the `type` method:
+To get multiple content items, use the `items` method. You can specify the content type with the `type` method:
 
 ```typescript
 deliveryClient.items<Movie>()
@@ -286,11 +286,11 @@ deliveryClient.items<Movie>()
 
 #### Resolving URL slugs (links) globally
 
-Url slugs (links) can be resolved in either `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or passed it through the `IQueryConfig` of a particular api call. The query resolver has priority over the globally defined one. 
+Url slugs (links) can be resolved in `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or you can use the `queryConfig` method of a particular api call. The query resolver has priority over the globally defined one. 
 
-To access the url call `getUrl` method.
+To access the URL, call `getUrl` method.
 
-Please note that when resolving links in RichTextField, you resolve all of them with a single link resolver. For this reason it is recommended that you specify the `type` of the content type you want to resolve.
+Note that when resolving links in RichTextField, you resolve all of them with a single link resolver. For this reason, it is recommended that you specify the `type` of the content type you want to resolve.
 
 ```typescript
 import { ContentItem, Fields, ILink } from 'kentico-cloud-delivery-typescript-sdk';
@@ -416,7 +416,7 @@ export class Movie extends ContentItem {
 
 ## Getting content types
 
-To retrieve information about your content types, you can use the methods `type` and `types`.
+To retrieve information about your content types, you can use the `type` and `types` methods.
 
 ```typescript
 deliveryClient
@@ -431,7 +431,7 @@ deliveryClient.types()
 
 ## Working with taxonomies
 
-To retrieve taxonomies or taxonomy you can use `taxonomy` and `taxonomies` methods.
+To retrieve information about taxonomies, you can use the `taxonomy` and `taxonomies` methods.
 
 ```typescript
 deliveryClient  
@@ -449,7 +449,7 @@ deliveryClient
 
 ## Handling errors
 
-Error can be handled using the `error` parameter of the `subscribe` method (see [RxJS documentation](https://xgrommx.github.io/rx-book/content/getting_started_with_rxjs/creating_and_querying_observable_sequences/error_handling.html)) or the `catch` method. If the error originated with Kentico Cloud (see [error responses](https://developer.kenticocloud.com/v1/reference#error-responses)), you will get a `CloudError` model with more specific information. Otherwise, you will get an original exception.
+Errors can be handled using the `error` parameter of the `subscribe` method (see [RxJS documentation](https://xgrommx.github.io/rx-book/content/getting_started_with_rxjs/creating_and_querying_observable_sequences/error_handling.html)) or the `catch` method. If the error originates with Kentico Cloud (see [error responses](https://developer.kenticocloud.com/v1/reference#error-responses)), you will get a `CloudError` model with more specific information. Otherwise, you will get an original exception.
 
 ```typescript
 import { CloudError } from 'kentico-cloud-delivery-typescript-sdk';
@@ -489,7 +489,7 @@ deliveryClient.item<Movie>('terminator_9')
 
 ### Accessing request data
 
-Every response from this SDK contains `debug` property which can be used to view the raw request. Depending on your environment (node.js/browser) you will get either `AjaxResponse` or `IncomingMessage` models.
+Every response from this SDK contains `debug` property which can be used to view the raw request. Depending on your environment (node.js/browser), you will get either `AjaxResponse` or `IncomingMessage` models.
 
 ```typescript
 deliveryClient.items<IContentItem>()
@@ -521,7 +521,7 @@ console.log(queryText);
 - Use `npm test` to run all tests.
 - Use `npm run dev-test` to run developer tests created in `dev-test` folder. Use this for your testing purposes.
 - Use `npm run build` to generate definitions & dist from the contents of `lib` folder.
-- Use `npm run coveralls` to push coverage data directly to [https://coveralls.io](https://coveralls.io). Can be executed only after running`npm test`.
+- Use `npm run coveralls` to push coverage data directly to [https://coveralls.io](https://coveralls.io). Can be executed only after running `npm test`.
 
 ## Feedback & Contribution
 
