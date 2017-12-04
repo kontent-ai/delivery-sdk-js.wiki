@@ -6,4 +6,4 @@ Node.js by default does not implement `XMLHttpRequest` which is used by browsers
 var deliveryClient = new DeliveryClient(config, true);
 ```
 
-For information how to use the SDK, visit [JavaScript documentation](https://github.com/Enngage/KenticoCloudDeliveryTypeScriptSDK/wiki/JavaScript-SDK).
+For more information on how to use the SDK, visit [JavaScript documentation](https://github.com/Enngage/KenticoCloudDeliveryTypeScriptSDK/wiki/JavaScript-SDK).
