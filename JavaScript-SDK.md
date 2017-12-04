@@ -22,10 +22,10 @@ npm i kentico-cloud-delivery-typescript-sdk --save
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
 
 /**
-* This is optional, but it is considered a best practice to define your models
-* so you can leverage intellisense and so that you can extend your models with 
-* additional methods.
-*/
+ * This is optional, but it is considered a best practice to define your models
+ * so you can leverage intellisense and so that you can extend your models with 
+ * additional methods.
+ */
 class Movie extends KenticoCloud.ContentItem {
     constructor() {
         super();
@@ -33,9 +33,9 @@ class Movie extends KenticoCloud.ContentItem {
 }
 
 /**
-* Type resolvers make sure instance of proper class is created for your content types.
-* If you don't use any custom classes, return an empty array
-*/
+ * Type resolvers make sure instance of the proper class is created for your content types.
+ * If you don't use any custom classes, return an empty array
+ */
 var typeResolvers = [
     new KenticoCloud.TypeResolver('movie', () => new Movie()),
 ];
@@ -66,7 +66,7 @@ deliveryClient.items()
 
 ### Getting data (Observable)
 
-To get multiple content items, use the `items` method. You can specify content type with the `type` method:
+To get multiple content items, use the `items` method. You can specify the content type with the `type` method:
 
 ```javascript
 deliveryClient.items()
@@ -82,7 +82,7 @@ deliveryClient.item('warrior')
 
 ### Getting data (Promise)
 
-Get methods return rxjs [Observable](http://reactivex.io/rxjs/manual/overview.html#introduction) which is more powerful than a Promise (they are easily cancellable, repeatable...), but you might want to use `Promises` instead depending on your scenario & application. Luckily, converting an `Observable` to a `Promise` is very easy with [toPromise()](http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html#instance-method-toPromise) method. Or you can use the built-in `getPromise` method which is a shortcurt for the above.
+Get methods return rxjs [Observable](http://reactivex.io/rxjs/manual/overview.html#introduction) which is more powerful than a Promise (they are easily cancellable, repeatable...), but you might want to use `Promises` instead depending on your scenario & application. Luckily, converting an `Observable` to a `Promise` is very easy with [toPromise()](http://reactivex.io/rxjs/class/es6/Observable.js~Observable.html#instance-method-toPromise) method. Or you can use the built-in `getPromise` method which is a shortcut for the above.
 
 ```javascript
 deliveryClient.item('warrior')
@@ -105,8 +105,8 @@ Every content type needs to have a corresponding class defined in both JavaScrip
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
 
 /**
-Each content type needs to have model class
-*/
+ * Each content type needs to have model class
+ */
 class Movie extends KenticoCloud.ContentItem {
     constructor() {
         super();
@@ -139,7 +139,7 @@ var deliveryClient = new KenticoCloud.DeliveryClient(config);
 
 ### Using query parameters
 
-You can combine query parameters. For more information about parameters, see the [Kentico Cloud API reference](https://developer.kenticocloud.com/v1/reference#listing-responses).
+You can combine query parameters. For more information about parameters, see the [Kentico Cloud API reference](https://developer.kenticocloud.com/v1/reference#listing-response).
 
 Supported query parameters: `depthParameter`, `elementsParameter`, `limitParameter`, `orderParameter`, `skipParameter` and `languageParameter`.
 
@@ -179,7 +179,7 @@ deliveryClient.items()
 
 ### Getting localized items
 
-You can specify the [language of items](https://developer.kenticocloud.com/v1/docs/localization) with `languageParameter` of particular query. You can also specify default language that will be used if `languageParameter` is not used during the initialization of `DeliveryClientConfig`. 
+You can specify the [language of items](https://developer.kenticocloud.com/v1/docs/localization) with `languageParameter` of a particular query. You can also specify default language that will be used if `languageParameter` is not used during the initialization of `DeliveryClientConfig`. 
 
 ```javascript
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
@@ -196,7 +196,7 @@ deliveryClient.item('warrior')
   .get()
   .subscribe(response => console.log(response));
 
-// gets items in 'en' language because language parametere has priority over default one
+// gets items in 'en' language because language parameter has priority over default one
 deliveryClient.item('warrior')
   .languageParameter('en')
   .get()
@@ -229,7 +229,7 @@ class Actor extends KenticoCloud.ContentItem {
 
 ### Preview mode
 
-You can enable the preview mode either globally (when initializing the DeliveryClient) or per query. For example, you might disable preview mode globally, but enable it for one particular query for testing purposes. In each case you need to set `previewApiKey` in the DeliveryClientConfig.
+You can enable the preview mode either globally (when initializing the DeliveryClient) or per query. For example, you might disable preview mode globally, but enable it for one particular query for testing purposes. In each case, you need to set `previewApiKey` in the DeliveryClientConfig.
 
 #### Enabling preview mode globally
 
@@ -266,11 +266,11 @@ deliveryClient.items()
 
 #### Resolving URL slugs (links) globally
 
-Url slugs (links) can be resolved in either `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or passed it through the `IQueryConfig` of a particular api call. The query resolver has priority over the globally defined one. 
+The URL slugs (links) can be resolved in the `URLSlugField` or `RichTextField` fields. The way how links are resolved depends on the `linkResolver` which can be defined either globally in model definition, or by using the `queryConfig` method of a particular API call. The query resolver has priority over the globally defined one.
 
-To access the url call `getUrl` method.
+To access the URL, call `getUrl` method.
 
-Please note that when resolving links in RichTextField, you resolve all of them with a single link resolver. For this reason it is recommended that you specify the `type` of the content type you want to resolve.
+Note that when resolving links in RichTextField, you resolve all of them with a single link resolver. For this reason it is recommended that you specify the `type` of the content type you want to resolve.
 
 ```javascript
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
@@ -373,7 +373,7 @@ deliveryClient.item('pain_and_gain')
 
 ## Getting content types
 
-To retrieve information about your content types, you can use the methods `type` and `types`.
+To retrieve information about your content types, you can use the `type` and `types` methods.
 
 ```javascript
 deliveryClient
@@ -388,7 +388,7 @@ deliveryClient.types()
 
 ## Working with taxonomies
 
-To retrieve taxonomies or taxonomy you can use `taxonomy` and `taxonomies` methods.
+To retrieve information about your taxonomies, you can use the `taxonomy` and `taxonomies` methods.
 
 ```javascript
 deliveryClient  
@@ -406,7 +406,7 @@ deliveryClient
 
 ## Handling errors
 
-Error can be handled using the `error` parameter of the `subscribe` method (see [RxJS documentation](https://xgrommx.github.io/rx-book/content/getting_started_with_rxjs/creating_and_querying_observable_sequences/error_handling.html)) or the `catch` method. If the error originated with Kentico Cloud (see [error responses](https://developer.kenticocloud.com/v1/reference#error-responses)), you will get a `CloudError` model with more specific information. Otherwise, you will get an original exception.
+Errors can be handled using the `error` parameter of the `subscribe` method (see [RxJS documentation](https://xgrommx.github.io/rx-book/content/getting_started_with_rxjs/creating_and_querying_observable_sequences/error_handling.html)) or the `catch` method. If the error originates with Kentico Cloud (see [error responses](https://developer.kenticocloud.com/v1/reference#error-responses)), you will get a `CloudError` model with more specific information. Otherwise, you will get an original exception.
 
 ```javascript
 var KenticoCLoud = require('kentico-cloud-delivery-typescript-sdk');
@@ -446,7 +446,7 @@ deliveryClient.item('terminator_9')
 
 ### Accessing request data
 
-Every response from this SDK contains `debug` property which can be used to view the raw request. Depending on your environment (node.js/browser) you will get either `AjaxResponse` or `IncomingMessage` models.
+Every response from this SDK contains `debug` property which can be used to view the raw request. Depending on your environment (node.js/browser), you will get either `AjaxResponse` or `IncomingMessage` models.
 
 ```typescript
 deliveryClient.items<IContentItem>()
@@ -477,7 +477,7 @@ console.log(queryText);
 - Use `npm test` to run all tests.
 - Use `npm run dev-test` to run developer tests created in `dev-test` folder. Use this for your testing purposes.
 - Use `npm run build` to generate definitions & dist from the contents of `lib` folder.
-- Use `npm run coveralls` to push coverage data directly to [https://coveralls.io](https://coveralls.io). Can be executed only after running`npm test`.
+- Use `npm run coveralls` to push coverage data directly to [https://coveralls.io](https://coveralls.io). Can be executed only after running `npm test`.
 
 ## Feedback & Contribution
 
