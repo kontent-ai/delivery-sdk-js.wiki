@@ -22,32 +22,32 @@ npm i kentico-cloud-delivery-typescript-sdk --save
 import { ContentItem, Fields,TypeResolver,DeliveryClient,DeliveryClientConfig } from 'kentico-cloud-delivery-typescript-sdk';
 
 /**
-* This is optional, but it is considered a best practice to define your models
-* so you can leverage intellisense and so that you can extend your models with 
-* additional properties / methods.
-*/
+ * This is optional, but it is considered a best practice to define your models
+ * so you can leverage intellisense and so that you can extend your models with 
+ * additional properties / methods.
+ */
 export class Movie extends ContentItem {
   public title: Fields.TextField;
 }
 
 /**
-* Type resolvers make sure instance of proper class is created for your content types.
-* If you don't use any custom models, return an empty array.
-*/
+ * Type resolvers make sure instance of proper class is created for your content types.
+ * If you don't use any custom models, return an empty array.
+ */
 let typeResolvers: TypeResolver[] = [
     new TypeResolver('movie', () => new Movie()),
-  ];
+];
 
 /**
  * Create new instance of Delivery Client
  */
 var deliveryClient = new DeliveryClient(
   new DeliveryClientConfig('projectId', typeResolvers)
-  );
+);
 
 /**
-* Get typed data from Cloud (note that the 'Movie' has to be registered in your type resolvers)
-*/
+ * Get typed data from Cloud (note that the 'Movie' has to be registered in your type resolvers)
+ */
 deliveryClient.items<Movie>()
   .type('movie')
   .get()
@@ -55,11 +55,11 @@ deliveryClient.items<Movie>()
     console.log(response);
     // you can access strongly types properties
     console.log(response.items[0].title.text);
-  });
+});
 
 /**
  * Get data without having custom models 
-*/
+ */
 deliveryClient.items<ContentItem>()
   .type('movie')
   .get()
@@ -69,7 +69,7 @@ deliveryClient.items<ContentItem>()
     // that you don't get any intellisense and the underlying boject 
     // instance is of 'ContentItem' type
     console.log(response.items[0].title.text);
-  });
+});
 ```
 
 ## API Documentation
@@ -139,11 +139,11 @@ var projectId = 'projectId';
 
 let typeResolvers: TypeResolver[] = [
     new TypeResolver("movie", () => new Movie()),
-  ];
+];
 
 var deliveryClient = new DeliveryClient(
   new DeliveryClientConfig(projectId, typeResolvers)
-  )
+)
 ```
 
 ### Use it
@@ -265,8 +265,9 @@ var deliveryClient = new DeliveryClient(
         {
             enablePreviewMode: true,
             previewApiKey: previewApiKey
-        })
-    )
+        }
+  )
+)
 ```
 
 #### Enabling preview mode per query
@@ -525,4 +526,3 @@ console.log(queryText);
 ## Feedback & Contribution
 
 Feedback & Contributions are welcomed. Feel free to take/start an issue & submit PR.
-
