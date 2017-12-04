@@ -250,7 +250,7 @@ export class Actor extends ContentItem {
 
 ### Preview mode
 
-You can enable the preview mode either globally (when initializing the DeliveryClient) or per query. For example, you might disable preview mode globally, but enable it for one particular query for testing purposes. In each case you need to set `previewApiKey` in the DeliveryClientConfig.
+You can enable the preview mode either globally (when initializing the DeliveryClient) or per query. For example, you might disable preview mode globally, but enable it for one particular query for testing purposes. In each case, you need to set `previewApiKey` in the DeliveryClientConfig.
 
 #### Enabling preview mode globally
 
