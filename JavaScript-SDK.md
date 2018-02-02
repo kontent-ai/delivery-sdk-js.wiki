@@ -6,7 +6,6 @@
 [![Forums](https://img.shields.io/badge/chat-on%20forums-orange.svg)](https://forums.kenticocloud.com)
 [![Coverage Status](https://coveralls.io/repos/github/Enngage/KenticoCloudDeliveryTypeScriptSDK/badge.svg?branch=master)](https://coveralls.io/github/Enngage/KenticoCloudDeliveryTypeScriptSDK?branch=master)
 [![Known Vulnerabilities](https://snyk.io/test/github/enngage/kenticoclouddeliverytypescriptsdk/badge.svg)](https://snyk.io/test/github/enngage/kenticoclouddeliverytypescriptsdk)
-[![Dependency Status](https://dependencyci.com/github/Enngage/KenticoCloudDeliveryTypeScriptSDK/badge)](https://dependencyci.com/github/Enngage/KenticoCloudDeliveryTypeScriptSDK)
 
 A client library for retrieving content from [Kentico Cloud](https://kenticocloud.com/) that supports JavaScript and TypeScript.
 
@@ -257,6 +256,39 @@ deliveryClient.items()
   .type('movie')
   .queryConfig({
     usePreviewMode: true
+  })
+  .get()
+  .subscribe(response => console.log(response));
+```
+
+### Secured delivery API mode
+
+!!Important!! 
+Using secured delivery API is recommend only in cases where the query is not run on a client because otherwise you will expose the API Key publicly. For example, using secured delivery API in a node.js is ok, but using it in a web application is not because anyone could see the key.
+
+```javascript
+var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
+
+var securedApiKey= 'secret';
+var projectId = 'projectId';
+
+var deliveryClient = new KenticoCloud.DeliveryClient(
+  new KenticoCloud.DeliveryClientConfig(projectId, [], 
+        {
+            enableSecuredMode: true,
+            securedApiKey: securedApiKey
+        }
+  )
+)
+```
+
+As with preview mode, you can also override global settings on query level:
+
+```javascript
+deliveryClient.items()
+  .type('movie')
+  .queryConfig({
+    useSecuredMode: true
   })
   .get()
   .subscribe(response => console.log(response));
