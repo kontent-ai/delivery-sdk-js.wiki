@@ -282,6 +282,39 @@ deliveryClient.items<Movie>()
   .subscribe(response => console.log(response));
 ```
 
+### Secured delivery API mode
+
+!!Important!! 
+Using secured delivery API is recommend only in cases where the query is not run on a client because otherwise you will expose the API Key publicly. For example, using secured delivery API in a node.js is ok, but using it in a web application is not because anyone could see the key.
+
+```typescript
+import { DeliveryClient, DeliveryClientConfig } from 'kentico-cloud-delivery-typescript-sdk';
+
+var securedApiKey= 'secret';
+var projectId = 'projectId';
+
+var deliveryClient = new DeliveryClient(
+  new DeliveryClientConfig(projectId, [], 
+        {
+            enableSecuredMode: true,
+            securedApiKey: securedApiKey
+        }
+  )
+)
+```
+
+As with preview mode, you can also override global settings on query level:
+
+```typescript
+deliveryClient.items<Movie>()
+  .type('movie')
+  .queryConfig({
+    useSecuredMode: true
+  })
+  .get()
+  .subscribe(response => console.log(response));
+```
+
 ### URL Slugs (links)
 
 #### Resolving URL slugs (links) globally
