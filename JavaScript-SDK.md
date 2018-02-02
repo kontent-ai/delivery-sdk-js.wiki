@@ -263,8 +263,7 @@ deliveryClient.items()
 
 ### Secured delivery API mode
 
-!!Important!! 
-Using secured delivery API is recommend only in cases where the query is not run on a client because otherwise you will expose the API Key publicly. For example, using secured delivery API in a node.js is ok, but using it in a web application is not because anyone could see the key.
+*Important:* Using secured delivery API is recommend only in cases where the query is not run on a client because otherwise you will expose the API Key publicly. For example, using secured delivery API in a node.js is ok, but using it in a web application is not because anyone could see the key.
 
 ```javascript
 var KenticoCloud = require('kentico-cloud-delivery-typescript-sdk');
