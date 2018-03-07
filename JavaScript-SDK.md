@@ -435,6 +435,24 @@ deliveryClient
   });
 ```
 
+## Client configuration 
+
+Following table shows a list of properties that can be configured within `DeliveryClientConfig`:
+
+| Property        | type| description|
+| ------------- |:-------------:| -----:|
+| projectId      | string | ProjectId of your Kentico Cloud project|
+| typeResolvers| TypeResolver[] | List of resolvers that are used to create strongly typed objects from Kentico Cloud response|
+| enableAdvancedLogging| boolean | Indicates if advanced (developer's) issues are logged in console. Enable for development and disable in production.|
+| previewApiKey| string| Preview API key used to get unpublished content items |
+| enablePreviewMode| boolean| Indicates if preview mode is enabled globally. This can be overriden on query level|
+| defaultLanguage| string| Sets default language that will be used for all queries unless overriden with query parameters|
+| baseUrl| string| Can be used to configure custom base url (i.e. for testing) |
+| basePreviewUrl| string| Can be used to configure custom preview url |
+| securedApiKey| string| Secured API key: Use secured API only when running on Node.JS server, otherwise you can expose your key|
+| enableSecuredMode| boolean| Indicates if secured mode is enabled globally. This can be overriden on query level |
+| retryAttempts| number | Number of retry attempts when error occures |
+
 ## Handling errors
 
 Errors can be handled using the `error` parameter of the `subscribe` method (see [RxJS documentation](https://xgrommx.github.io/rx-book/content/getting_started_with_rxjs/creating_and_querying_observable_sequences/error_handling.html)) or the `catch` method. If the error originates with Kentico Cloud (see [error responses](https://developer.kenticocloud.com/v1/reference#error-responses)), you will get a `CloudError` model with more specific information. Otherwise, you will get an original exception.
